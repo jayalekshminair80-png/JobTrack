@@ -1,0 +1,35 @@
+{% extends 'jobs/base.html' %}
+{% load static %}
+
+{% block title %}Edit Application | JobTrack{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/job.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="job-container">
+
+    <div class="job-box">
+
+        <h2>Edit Job Application</h2>
+        <p>Update your job application details.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">Update Application</button>
+        </form>
+
+        <a href="{% url 'my_applications' %}" class="back-link">
+            Back to Applications
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

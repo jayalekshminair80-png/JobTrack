@@ -1,0 +1,144 @@
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+.auth-box {
+    width: 100%;
+    max-width: 465px;
+    padding: clamp(24px, 5vw, 38px);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+}
+
+.auth-box h2 {
+    margin-bottom: 8px;
+    color: var(--text);
+    font-size: 27px;
+    letter-spacing: -0.035em;
+    text-align: center;
+}
+
+.auth-box > p {
+    margin-bottom: 24px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.auth-box form p {
+    margin-bottom: 16px;
+}
+
+.auth-box label {
+    display: block;
+    margin-bottom: 7px;
+    color: #d2e0d7;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.auth-box input {
+    width: 100%;
+    min-height: 45px;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--control);
+}
+
+.auth-box button {
+    width: 100%;
+    min-height: 46px;
+    margin-top: 4px;
+    padding: 12px;
+    border: 0;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #067647, #047857);
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.auth-box button:hover {
+    background: linear-gradient(135deg, #047857, #065f46);
+}
+
+.auth-box .auth-link {
+    margin: 20px 0 0;
+}
+
+.auth-link a {
+    color: var(--emerald-light);
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.auth-link a:hover {
+    color: #047857;
+    text-decoration: underline;
+}
+
+.auth-box .errorlist {
+    margin: 8px 0 13px;
+    padding: 11px 13px;
+    border: 1px solid #fecdca;
+    border-radius: 9px;
+    background: #fef3f2;
+    color: #b42318;
+    font-size: 13px;
+    line-height: 1.5;
+    list-style: none;
+}
+
+.auth-box .errorlist li {
+    margin: 0;
+}
+
+.auth-box ul.errorlist.nonfield {
+    margin-bottom: 18px;
+}
+
+.auth-box .helptext {
+    display: block;
+    margin-top: 6px;
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.auth-box .errorlist + input {
+    border-color: #dc2626;
+}
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group .errorlist {
+    margin-top: 7px;
+    padding: 9px 12px;
+    border: 1px solid #fecdca;
+    border-radius: 8px;
+    background: #fef3f2;
+    color: #b42318;
+    font-size: 13px;
+    list-style: none;
+}
+
+.form-group .errorlist li {
+    margin: 0;
+}
+
+@media (max-width: 480px) {
+    .auth-container {
+        padding: 12px 0;
+    }
+
+    .auth-box {
+        border-radius: 14px;
+    }
+}

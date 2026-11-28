@@ -1,0 +1,37 @@
+{% extends 'jobs/base.html' %}
+{% load static %}
+
+{% block title %}Delete Application | JobTrack{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/job.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="job-container">
+    <div class="job-box">
+
+        <h2>Delete Application</h2>
+
+        <p>
+            Are you sure you want to delete the application
+            for <strong>{{ job.company_name }}</strong>?
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <button type="submit" style="background:#dc2626;">
+                Yes, Delete
+            </button>
+        </form>
+
+        <a href="{% url 'my_applications' %}" class="back-link">
+            Cancel
+        </a>
+
+    </div>
+</div>
+
+{% endblock %}

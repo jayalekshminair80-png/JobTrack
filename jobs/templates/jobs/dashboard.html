@@ -1,0 +1,59 @@
+{% extends 'jobs/base.html' %}
+{% load static %}
+
+{% block title %}Dashboard | JobTrack{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <div class="dashboard-heading">
+        <div>
+            <h1>Welcome, {{ user.first_name }}!</h1>
+            <p>Here's your job application overview.</p>
+        </div>
+
+        <a href="{% url 'add_job' %}" class="add-btn">+ Add New Job</a>
+    </div>
+
+    <div class="stats-container">
+
+        <div class="stat-card">
+            <h3>Total Applications</h3>
+            <h2>{{ total }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Applied</h3>
+            <h2>{{ applied }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Interviews</h3>
+            <h2>{{ interview }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Selected</h3>
+            <h2>{{ selected }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Rejected</h3>
+            <h2>{{ rejected }}</h2>
+        </div>
+
+    </div>
+
+    <div class="dashboard-links">
+        <a href="{% url 'add_job' %}">Add Job Application</a>
+        <a href="{% url 'my_applications' %}">View My Applications</a>
+    </div>
+
+</div>
+
+{% endblock %}

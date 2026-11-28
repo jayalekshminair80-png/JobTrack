@@ -1,0 +1,41 @@
+{% extends 'jobs/base.html' %}
+{% load static %}
+
+{% block title %}Verify Email | JobTrack{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="auth-container">
+    <div class="auth-box">
+
+        <h2>Verify Your Email</h2>
+
+        <p>
+            We have sent a 6-digit OTP to your email address.
+            Please enter it below to complete registration.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                {{ form.otp.label_tag }}
+                {{ form.otp }}
+                {{ form.otp.errors }}
+            </div>
+
+            <button type="submit">Verify OTP</button>
+        </form>
+
+        <p class="auth-link">
+            OTP is valid for 5 minutes.
+        </p>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends 'jobs/base.html' %}
+{% load static %}
+
+{% block title %}Manage Interview | JobTrack{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/interview.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="interview-form-container">
+
+    <div class="interview-form-box">
+
+        <h2>Manage Interview</h2>
+
+        <p>
+            {{ job.company_name }} - {{ job.job_role }}
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% for field in form %}
+            <div class="form-group">
+
+                {{ field.label_tag }}
+
+                {{ field }}
+
+                {% if field.errors %}
+                    <div class="error-message">
+                        {{ field.errors }}
+                    </div>
+                {% endif %}
+
+            </div>
+            {% endfor %}
+
+            <button type="submit">Save Interview Details</button>
+
+            <a href="{% url 'interviews' %}" class="back-link">
+                Back to Interviews
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends 'jobs/base.html' %}
+{% load static %}
+
+{% block title %}My Applications | JobTrack{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/applications.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="applications-container">
+
+    <div class="page-heading">
+        <h1>My Applications</h1>
+        <a href="{% url 'add_job' %}" class="add-btn">+ Add Job</a>
+    </div>
+
+    <form method="GET" class="search-form">
+        <input type="text" name="search"
+               placeholder="Search company name...">
+        <button type="submit">Search</button>
+    </form>
+
+    {% if applications %}
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Company</th>
+                    <th>Job Role</th>
+                    <th>Location</th>
+                    <th>Applied Date</th>
+                    <th>Status</th>
+                    <th>Follow-up Date</th>
+                    <th>Application Source</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+    {% for application in applications %}
+    <tr>
+        <td>{{ application.company_name }}</td>
+        <td>{{ application.job_role }}</td>
+        <td>{{ application.location }}</td>
+        <td>{{ application.applied_date }}</td>
+        <td>{{ application.status }}</td>
+
+        
+
+        <td>
+            {{ application.follow_up_date|default:"Not set" }}
+        </td>
+
+        <td>{{ application.source }}</td>
+
+        <td>
+                <a href="{% url 'edit_job' application.id %}">Edit</a> |
+
+                <a href="{% url 'delete_job' application.id %}">Delete</a> |
+
+                <a href="{% url 'manage_interview' application.id %}"> Manage Interview</a> |
+
+                <a href="{% url 'application_notes' application.id %}"> Application Notes</a>
+        </td>
+    </tr>
+    {% endfor %}
+</tbody>
+        </table>
+    </div>
+
+    {% else %}
+        <div class="empty-message">
+            <h3>No Applications Found</h3>
+            <p>Add your first job application to get started.</p>
+        </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

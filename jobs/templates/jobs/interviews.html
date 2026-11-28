@@ -1,0 +1,75 @@
+{% extends 'jobs/base.html' %}
+{% load static %}
+
+{% block title %}Interviews | JobTrack{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/interview.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="interview-container">
+
+    <div class="page-header">
+        <div>
+            <h2>Interview Management</h2>
+            <p>Manage and track your upcoming interviews.</p>
+        </div>
+    </div>
+
+    {% if interviews %}
+
+    <div class="interview-grid">
+
+        {% for interview in interviews %}
+
+        <div class="interview-card">
+
+            <h3>{{ interview.company_name }}</h3>
+
+            <p><strong>Job Role:</strong> {{ interview.job_role }}</p>
+
+            <p><strong>Date:</strong> {{ interview.interview_date }}</p>
+
+            <p><strong>Time:</strong>
+                {{ interview.interview_time|default:"Not specified" }}
+            </p>
+
+            <p><strong>Mode:</strong>
+                {{ interview.interview_mode|default:"Not specified" }}
+            </p>
+
+            {% if interview.meeting_link %}
+            <p>
+                <strong>Meeting Link:</strong>
+                <a href="{{ interview.meeting_link }}" target="_blank" rel="noopener noreferrer">
+                    Join Interview
+                </a>
+            </p>
+            {% endif %}
+
+            <a href="{% url 'manage_interview' interview.id %}"
+               class="edit-interview-btn">
+                Edit Interview
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-interviews">
+        <h3>No Interviews Scheduled Yet</h3>
+        <p>Schedule an interview for one of your job applications to see it here.</p>
+        <a href="{% url 'my_applications' %}">View My Applications</a>
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
