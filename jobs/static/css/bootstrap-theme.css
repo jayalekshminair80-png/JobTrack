@@ -1,0 +1,188 @@
+:root {
+    --bs-primary: #315efb;
+    --bs-primary-rgb: 49, 94, 251;
+    --bs-border-radius: 0.75rem;
+    --bs-body-font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body {
+    background: var(--background);
+}
+
+.navbar,
+.container,
+.job-box,
+.applications-container,
+.dashboard,
+.auth-box,
+.interview-card,
+.interview-form-box,
+.notes-box,
+.feature-card,
+.stat-card,
+.document-item,
+.search-form,
+.table-container {
+    border-radius: 0.75rem;
+}
+
+.container {
+    animation: page-enter 260ms ease-out;
+}
+
+.job-box,
+.applications-container,
+.auth-box,
+.interview-card,
+.interview-form-box,
+.notes-box,
+.feature-card,
+.stat-card {
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.job-box:focus-within,
+.applications-container:focus-within,
+.auth-box:focus-within,
+.interview-form-box:focus-within,
+.notes-box:focus-within {
+    border-color: rgba(49, 94, 251, 0.28);
+    box-shadow: 0 18px 44px rgba(17, 28, 50, 0.12);
+}
+
+input,
+select,
+textarea,
+.form-control,
+.form-select {
+    border-radius: 0.625rem !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #98a4b7;
+}
+
+button,
+.btn,
+.add-btn,
+.search-form button,
+.back-link,
+.edit-interview-btn,
+.dashboard-links a {
+    font-weight: 700;
+}
+
+.table-container,
+.document-item,
+.interview-card,
+.feature-card,
+.stat-card {
+    overflow: hidden;
+}
+
+.table-container table {
+    margin-bottom: 0;
+}
+
+.table-container tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.errorlist,
+.error-message,
+.form-errors,
+.auth-box .errorlist,
+.form-group .errorlist {
+    border-radius: 0.625rem;
+}
+
+.message {
+    box-shadow: 0 8px 24px rgba(49, 94, 251, 0.08);
+}
+
+.app-sidebar {
+    animation: sidebar-enter 320ms ease-out;
+}
+
+.sidebar-nav a,
+.sidebar-profile,
+.sidebar-heading {
+    animation: sidebar-item-enter 420ms ease-out both;
+}
+
+.sidebar-nav a:nth-child(2) { animation-delay: 30ms; }
+.sidebar-nav a:nth-child(3) { animation-delay: 60ms; }
+.sidebar-nav a:nth-child(4) { animation-delay: 90ms; }
+.sidebar-nav a:nth-child(5) { animation-delay: 120ms; }
+
+.job-box,
+.applications-container,
+.dashboard-heading,
+.auth-box,
+.interview-card,
+.interview-form-box,
+.notes-box,
+.feature-card,
+.stat-card {
+    animation: card-enter 480ms cubic-bezier(.2,.8,.2,1) both;
+}
+
+.feature-card:nth-child(2),
+.stat-card:nth-child(2),
+.interview-card:nth-child(2) { animation-delay: 70ms; }
+
+.feature-card:nth-child(3),
+.stat-card:nth-child(3),
+.interview-card:nth-child(3) { animation-delay: 140ms; }
+
+.stat-card:nth-child(4) { animation-delay: 210ms; }
+.stat-card:nth-child(5) { animation-delay: 280ms; }
+
+@keyframes sidebar-enter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes sidebar-item-enter {
+    from { opacity: 0; transform: translateX(-8px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes card-enter {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes page-enter {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .container {
+        animation: none;
+    }
+
+    .app-sidebar,
+    .sidebar-nav a,
+    .sidebar-profile,
+    .sidebar-heading,
+    .job-box,
+    .applications-container,
+    .dashboard-heading,
+    .auth-box,
+    .interview-card,
+    .interview-form-box,
+    .notes-box,
+    .feature-card,
+    .stat-card {
+        animation: none;
+    }
+}

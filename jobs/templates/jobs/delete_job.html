@@ -10,25 +10,30 @@
 {% block content %}
 
 <div class="job-container">
-    <div class="job-box">
+    <div class="job-box job-delete-box">
 
-        <h2>Delete Application</h2>
+        <div class="delete-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4 7h16M10 11v6M14 11v6M5 7l1 14h12l1-14M9 7V4h6v3"></path>
+            </svg>
+        </div>
+        <span class="job-eyebrow delete-eyebrow">REMOVE FROM YOUR PIPELINE</span>
+        <h2>Delete application?</h2>
 
-        <p>
-            Are you sure you want to delete the application
-            for <strong>{{ job.company_name }}</strong>?
-        </p>
+        <div class="delete-warning">
+            <strong>{{ job.company_name }}</strong>
+            <span>{{ job.job_role }}</span>
+        </div>
+        <p class="delete-copy">This will permanently remove this application and its saved details. This action cannot be undone.</p>
 
-        <form method="POST">
+        <form method="POST" class="delete-form">
             {% csrf_token %}
 
-            <button type="submit" style="background:#dc2626;">
-                Yes, Delete
-            </button>
+            <button type="submit" class="button-danger">Delete application</button>
         </form>
 
         <a href="{% url 'my_applications' %}" class="back-link">
-            Cancel
+            Keep application and go back
         </a>
 
     </div>

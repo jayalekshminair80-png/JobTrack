@@ -13,15 +13,24 @@
 
     <div class="notes-box">
 
-        <h2>Application Notes & Documents</h2>
-
-        <p class="company-info">
-            {{ job.company_name }} - {{ job.job_role }}
-        </p>
+        <div class="notes-heading">
+            <div>
+                <span class="page-eyebrow">APPLICATION WORKSPACE</span>
+                <h2>Notes & documents</h2>
+                <p class="company-info">{{ job.company_name }} <span aria-hidden="true">·</span> {{ job.job_role }}</p>
+            </div>
+            <div class="notes-heading-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <path d="M14 2v6h6M8 13h8M8 17h8"></path>
+                </svg>
+            </div>
+        </div>
 
         <!-- Notes Section -->
         <div class="notes-section">
-            <h3>My Notes</h3>
+            <h3>Application notes</h3>
+            <p class="section-description">Capture reminders, conversations, and useful details for later.</p>
 
             <form method="POST">
                 {% csrf_token %}
@@ -46,9 +55,9 @@
         <!-- PDF Upload Section -->
         <div class="document-section">
 
-            <h3>Upload Documents</h3>
+            <h3>Supporting documents</h3>
 
-            <p>Upload job descriptions, interview questions or offer letters.</p>
+            <p>Keep job descriptions, interview prep, or offer letters with this application.</p>
 
             <form method="POST" enctype="multipart/form-data">
                 {% csrf_token %}
@@ -75,14 +84,14 @@
         <!-- Uploaded Documents -->
         <div class="uploaded-documents">
 
-            <h3>My Documents</h3>
+            <h3>Saved documents</h3>
 
             {% for document in job.documents.all %}
 
                 <div class="document-item">
 
                     <div>
-                        <strong>📄 {{ document.document.name|cut:"application_documents/" }}</strong>
+                        <strong>{{ document.document.name|cut:"application_documents/" }}</strong>
                         <p>Uploaded: {{ document.uploaded_at|date:"d M Y" }}</p>
                     </div>
 

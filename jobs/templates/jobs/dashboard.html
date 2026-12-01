@@ -12,46 +12,67 @@
 <div class="dashboard">
 
     <div class="dashboard-heading">
-        <div>
-            <h1>Welcome, {{ user.first_name }}!</h1>
-            <p>Here's your job application overview.</p>
+        <div class="dashboard-welcome">
+            <span class="dashboard-eyebrow">YOUR CAREER DASHBOARD</span>
+            <h1>Welcome back, {{ user.first_name|default:user.username }}.</h1>
+            <p>Your job search at a glance. Keep the momentum going.</p>
         </div>
 
-        <a href="{% url 'add_job' %}" class="add-btn">+ Add New Job</a>
+        <a href="{% url 'add_job' %}" class="add-btn">
+            <span aria-hidden="true">+</span> Add New Job
+        </a>
+    </div>
+
+    <div class="dashboard-section-heading">
+        <div>
+            <span class="dashboard-eyebrow">APPLICATION PIPELINE</span>
+            <h2>Your progress</h2>
+        </div>
+        <a href="{% url 'my_applications' %}">View all applications <span aria-hidden="true">→</span></a>
     </div>
 
     <div class="stats-container">
 
-        <div class="stat-card">
-            <h3>Total Applications</h3>
+        <div class="stat-card stat-total">
+            <span class="stat-icon" aria-hidden="true">↗</span>
+            <h3>Total applications</h3>
             <h2>{{ total }}</h2>
+            <p>Opportunities you're tracking</p>
         </div>
 
-        <div class="stat-card">
+        <div class="stat-card stat-applied">
+            <span class="stat-icon" aria-hidden="true">↗</span>
             <h3>Applied</h3>
             <h2>{{ applied }}</h2>
+            <p>Applications submitted</p>
         </div>
 
-        <div class="stat-card">
+        <div class="stat-card stat-interview">
+            <span class="stat-icon" aria-hidden="true">◷</span>
             <h3>Interviews</h3>
             <h2>{{ interview }}</h2>
+            <p>Conversations in progress</p>
         </div>
 
-        <div class="stat-card">
+        <div class="stat-card stat-selected">
+            <span class="stat-icon" aria-hidden="true">✓</span>
             <h3>Selected</h3>
             <h2>{{ selected }}</h2>
+            <p>Offers and next steps</p>
         </div>
 
-        <div class="stat-card">
+        <div class="stat-card stat-rejected">
+            <span class="stat-icon" aria-hidden="true">↻</span>
             <h3>Rejected</h3>
             <h2>{{ rejected }}</h2>
+            <p>Keep moving forward</p>
         </div>
 
     </div>
 
     <div class="dashboard-links">
-        <a href="{% url 'add_job' %}">Add Job Application</a>
-        <a href="{% url 'my_applications' %}">View My Applications</a>
+        <a href="{% url 'add_job' %}"><span aria-hidden="true">+</span> Add an application</a>
+        <a href="{% url 'my_applications' %}">Open application tracker <span aria-hidden="true">→</span></a>
     </div>
 
 </div>

@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
+from django.views.decorators.http import require_POST
 from django.contrib import messages
 from django.contrib.auth.forms import AuthenticationForm
 from .forms import RegisterForm, JobApplicationForm,InterviewForm,ApplicationNotesForm,ApplicationDocumentForm
@@ -150,6 +151,7 @@ def user_login(request):
     return render(request, 'jobs/login.html', {'form': form})
 
 
+@require_POST
 def user_logout(request):
     logout(request)
     return redirect('home')
@@ -212,6 +214,11 @@ def edit_job(request, id):
         form = JobApplicationForm(request.POST, instance=job)
 
         if form.is_valid():
+            if 'interview_date' in form.changed_data:
+                job.interview_day_reminder_sent = False
+                job.interview_one_day_reminder_sent = False
+            if 'follow_up_date' in form.changed_data:
+                job.follow_up_reminder_sent = False
             form.save()
             messages.success(request, 'Application updated successfully!')
             return redirect('my_applications')
@@ -261,6 +268,9 @@ def manage_interview(request, id):
         form = InterviewForm(request.POST, instance=job)
 
         if form.is_valid():
+            if 'interview_date' in form.changed_data:
+                job.interview_day_reminder_sent = False
+                job.interview_one_day_reminder_sent = False
             form.save()
             messages.success(
                 request,

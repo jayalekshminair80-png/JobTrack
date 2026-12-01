@@ -12,19 +12,37 @@
 <div class="applications-container">
 
     <div class="page-heading">
-        <h1>My Applications</h1>
-        <a href="{% url 'add_job' %}" class="add-btn">+ Add Job</a>
+        <div>
+            <span class="page-eyebrow">YOUR CAREER PIPELINE</span>
+            <h1>My Applications</h1>
+            <p>Keep every opportunity organized from application to outcome.</p>
+        </div>
+        <div class="applications-heading-actions">
+            {% if applications %}
+                <span class="application-count-chip">{{ applications.count }} tracked</span>
+            {% endif %}
+            <a href="{% url 'add_job' %}" class="add-btn"><span aria-hidden="true">+</span> Add Job</a>
+        </div>
     </div>
 
     <form method="GET" class="search-form">
-        <input type="text" name="search"
-               placeholder="Search company name...">
-        <button type="submit">Search</button>
+        <label class="search-input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m16 16 4 4"></path>
+            </svg>
+            <input type="search" name="search" value="{{ request.GET.search }}" placeholder="Search by company name...">
+        </label>
+        <button type="submit">Search applications</button>
     </form>
 
     {% if applications %}
 
     <div class="table-container">
+        <div class="table-caption">
+            <span>Application tracker</span>
+            <span>Scroll horizontally to see all details</span>
+        </div>
         <table>
             <thead>
                 <tr>
@@ -42,28 +60,42 @@
             <tbody>
     {% for application in applications %}
     <tr>
-        <td>{{ application.company_name }}</td>
+        <td>
+            <div class="company-cell">
+                <span class="company-avatar" aria-hidden="true">{{ application.company_name|slice:":1"|upper }}</span>
+                <strong>{{ application.company_name }}</strong>
+            </div>
+        </td>
         <td>{{ application.job_role }}</td>
         <td>{{ application.location }}</td>
-        <td>{{ application.applied_date }}</td>
-        <td>{{ application.status }}</td>
+        <td>{{ application.applied_date|date:"d M Y" }}</td>
+        <td><span class="status-badge status-{{ application.status|slugify }}">{{ application.get_status_display }}</span></td>
 
         
 
         <td>
-            {{ application.follow_up_date|default:"Not set" }}
+            {% if application.follow_up_date %}{{ application.follow_up_date|date:"d M Y" }}{% else %}<span class="date-not-set">Not set</span>{% endif %}
         </td>
 
         <td>{{ application.source }}</td>
 
-        <td>
-                <a href="{% url 'edit_job' application.id %}">Edit</a> |
-
-                <a href="{% url 'delete_job' application.id %}">Delete</a> |
-
-                <a href="{% url 'manage_interview' application.id %}"> Manage Interview</a> |
-
-                <a href="{% url 'application_notes' application.id %}"> Application Notes</a>
+        <td class="application-actions">
+                <a href="{% url 'edit_job' application.id %}" class="action-edit">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"></path></svg>
+                    <span>Edit</span>
+                </a>
+                <a href="{% url 'delete_job' application.id %}" class="action-delete">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 14h12l1-14M9 7V4h6v3"></path></svg>
+                    <span>Delete</span>
+                </a>
+                <a href="{% url 'manage_interview' application.id %}" class="action-interview">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg>
+                    <span>Interview</span>
+                </a>
+                <a href="{% url 'application_notes' application.id %}" class="action-notes">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M8 13h8M8 17h8"></path></svg>
+                    <span>Notes</span>
+                </a>
         </td>
     </tr>
     {% endfor %}
@@ -73,8 +105,10 @@
 
     {% else %}
         <div class="empty-message">
+            <span class="empty-icon" aria-hidden="true">⌕</span>
             <h3>No Applications Found</h3>
-            <p>Add your first job application to get started.</p>
+            <p>{% if request.GET.search %}Try another company name or clear your search.{% else %}Add your first application to start building your career pipeline.{% endif %}</p>
+            {% if not request.GET.search %}<a href="{% url 'add_job' %}" class="empty-action">Add your first application</a>{% endif %}
         </div>
     {% endif %}
 

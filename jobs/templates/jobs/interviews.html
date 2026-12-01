@@ -13,8 +13,13 @@
 
     <div class="page-header">
         <div>
-            <h2>Interview Management</h2>
-            <p>Manage and track your upcoming interviews.</p>
+            <span class="page-eyebrow">YOUR NEXT CONVERSATION</span>
+            <h2>Interview schedule</h2>
+            <p>Stay prepared and keep every interview detail close at hand.</p>
+        </div>
+        <div class="interview-header-actions">
+            <span class="interview-count-chip">{{ interviews|length }} scheduled</span>
+            <a href="{% url 'my_applications' %}" class="interview-header-link">Manage applications <span aria-hidden="true">→</span></a>
         </div>
     </div>
 
@@ -26,32 +31,41 @@
 
         <div class="interview-card">
 
-            <h3>{{ interview.company_name }}</h3>
+            <div class="interview-card-heading">
+                <div>
+                    <span class="interview-card-eyebrow">INTERVIEW</span>
+                    <h3>{{ interview.company_name }}</h3>
+                </div>
+                <span class="interview-company-avatar" aria-hidden="true">{{ interview.company_name|slice:":1"|upper }}</span>
+                <span class="interview-date-chip">
+                    <span>{{ interview.interview_date|date:"M" }}</span>
+                    <strong>{{ interview.interview_date|date:"j" }}</strong>
+                </span>
+            </div>
 
-            <p><strong>Job Role:</strong> {{ interview.job_role }}</p>
+            <p><strong>Role</strong><span>{{ interview.job_role }}</span></p>
 
-            <p><strong>Date:</strong> {{ interview.interview_date }}</p>
+            <p><strong>Date</strong><span>{{ interview.interview_date }}</span></p>
 
-            <p><strong>Time:</strong>
-                {{ interview.interview_time|default:"Not specified" }}
+            <p><strong>Time</strong>
+                <span>{{ interview.interview_time|default:"Not specified" }}</span>
             </p>
 
-            <p><strong>Mode:</strong>
-                {{ interview.interview_mode|default:"Not specified" }}
+            <p><strong>Mode</strong>
+                <span>{{ interview.interview_mode|default:"Not specified" }}</span>
             </p>
 
             {% if interview.meeting_link %}
             <p>
-                <strong>Meeting Link:</strong>
+                <strong>Meeting link</strong>
                 <a href="{{ interview.meeting_link }}" target="_blank" rel="noopener noreferrer">
                     Join Interview
                 </a>
             </p>
             {% endif %}
 
-            <a href="{% url 'manage_interview' interview.id %}"
-               class="edit-interview-btn">
-                Edit Interview
+            <a href="{% url 'manage_interview' interview.id %}" class="edit-interview-btn">
+                Update interview <span aria-hidden="true">→</span>
             </a>
 
         </div>
